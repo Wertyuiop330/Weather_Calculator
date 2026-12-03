@@ -39,5 +39,22 @@ async function loadComparison(){
  $("comparison").innerHTML=`<div class="compare-values"><div><span class="muted">Наша модель</span><b>${round(d.model_prediction,2)}°C</b></div><div><span class="muted">Open-Meteo</span><b>${round(d.open_meteo,2)}°C</b></div><div><span class="muted">Разница</span><b>${d.difference>0?"+":""}${round(d.difference,2)}°C</b></div></div><p class="muted">Сопоставление на ${d.target_time.replace("T"," ")}. Это сравнение с прогнозом Open-Meteo, а не с фактически измеренной температурой.</p>`;
  }catch(e){$("comparison").textContent=e.message}
 }
-async function loadAll(){try{await loadWeather();await loadModel()}catch(e){$("condition").textContent="Не удалось загрузить погоду";$("feels").textContent=e.message}}
+async function loadAll() {
+    try {
+        await loadWeather();
+    } catch (e) {
+        $("condition").textContent = "Ошибка загрузки погоды";
+        $("feels").textContent = e.message;
+    }
+
+    try {
+        await loadModel();
+    } catch (e) {
+        $("modelStatus").textContent = "Ошибка";
+        $("prediction").textContent = "—";
+        $("modelMessage").textContent = e.message;
+        $("contributions").textContent = "Не удалось загрузить расчёты.";
+    }
+}
+
 loadAll();
