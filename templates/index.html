@@ -1,38 +1,104 @@
-☀
-WEATHER_CALCULATORМатематическое моделирование погоды
-↻ Обновить
-{{ city }}, КАЗАХСТАН
---°
-Загружаем погоду…
-Ощущается как --°C
-🌤️
-Обновление: --
-💧 Влажность--%
-🌬 Ветер-- м/с
-🌡 Давление-- гПа
-☁️ Облачность--%
-🌧 Осадки-- мм
-🌡 По ощущениям--°C
-ПРОГНОЗ
-Ближайшие 7 дней
-Open-Meteo
-Загружаем прогноз…
-СОБСТВЕННАЯ РАЗРАБОТКА
-Математическая модель
-Проверка…
-Расчётная температура через 24 часа
---°C
-Загружаем параметры модели…
 
-MAE--
-RMSE--
-Обучающих примеров--
-Вклад факторов в расчёт
-Вклад каждого признака вычисляется как коэффициент × нормализованное значение признака.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+    <title>Weather Calculator</title>
 
-Данные появятся после загрузки обученной модели.
-ПРОВЕРКА МОДЕЛИ
-Сравнение прогнозов
-Сравнить
-Нажми «Сравнить», чтобы сопоставить модель с прогнозом Open-Meteo.
-WEATHER_CALCULATOR WEB 3.0 · Источник погодных данных: Open-Meteo · Учебно-исследовательский проект
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <div class="logo">☀ WEATHER_CALCULATOR</div>
+        <p>Математическое моделирование погоды</p>
+        <button id="refreshBtn" class="refresh-btn">↻ Обновить</button>
+    </header>
+
+    <main>
+        <section class="weather-card">
+            <div class="location">{{ city }}, КАЗАХСТАН</div>
+
+            <div class="main-weather">
+                <div>
+                    <div id="temperature" class="temperature">--°</div>
+                    <div id="description">Загружаем погоду…</div>
+                    <div class="feels">Ощущается как <span id="feelsLike">--</span>°C</div>
+                </div>
+                <div id="weatherIcon" class="weather-icon">🌤️</div>
+            </div>
+
+            <div class="updated">Обновление: <span id="updated">--</span></div>
+
+            <div class="stats">
+                <div class="stat">💧 Влажность<strong id="humidity">--%</strong></div>
+                <div class="stat">🌬 Ветер<strong id="wind">-- м/с</strong></div>
+                <div class="stat">🌡 Давление<strong id="pressure">-- гПа</strong></div>
+                <div class="stat">☁ Облачность<strong id="clouds">--%</strong></div>
+                <div class="stat">🌧 Осадки<strong id="precipitation">-- мм</strong></div>
+                <div class="stat">🌡 По ощущениям<strong id="feelsStat">--°C</strong></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-label">ПРОГНОЗ</div>
+            <h2>Ближайшие 7 дней</h2>
+            <div class="source">Open-Meteo</div>
+            <div id="forecast" class="forecast">
+                Загружаем прогноз…
+            </div>
+        </section>
+
+        <section class="panel model-panel">
+            <div class="section-label">СОБСТВЕННАЯ РАЗРАБОТКА</div>
+            <h2>Математическая модель</h2>
+
+            <div id="modelStatus" class="model-status">Проверка…</div>
+
+            <div class="prediction">
+                <p>Расчётная температура через 24 часа</p>
+                <div id="prediction" class="prediction-value">--°C</div>
+            </div>
+
+            <p id="modelInfo">Загружаем параметры модели…</p>
+
+            <div class="model-stats">
+                <div>MAE<strong id="mae">--</strong></div>
+                <div>RMSE<strong id="rmse">--</strong></div>
+                <div>Обучающих примеров<strong id="samples">--</strong></div>
+            </div>
+
+            <h3>Вклад факторов в расчёт</h3>
+            <p class="hint">
+                Вклад каждого признака вычисляется как коэффициент ×
+                нормализованное значение признака.
+            </p>
+            <div id="contributions">
+                Данные появятся после загрузки обученной модели.
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-label">ПРОВЕРКА МОДЕЛИ</div>
+            <h2>Сравнение прогнозов</h2>
+
+            <button id="compareBtn" class="compare-btn">Сравнить</button>
+
+            <div id="comparison">
+                Нажми «Сравнить», чтобы сопоставить модель с прогнозом Open-Meteo.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        WEATHER_CALCULATOR WEB 3.0 · Источник погодных данных:
+        Open-Meteo · Учебно-исследовательский проект
+    </footer>
+</div>
+</body>
+</html>
