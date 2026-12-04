@@ -152,8 +152,6 @@ def predict(model, current, timestamp):
     return result, contributions
 
 @app.route("/")
-@app.route("/")
-@app.route("/")
 def home():
     return render_template("index.html", city=CITY)
     
