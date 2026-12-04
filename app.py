@@ -153,8 +153,9 @@ def predict(model, current, timestamp):
 
 @app.route("/")
 @app.route("/")
+@app.route("/")
 def home():
-    return """
+    return render_template("index.html", city=CITY)
     <h1>WEATHER CALCULATOR</h1>
     <h2>Shamalgan</h2>
     <h3>Демонстрационные данные</h3>
